@@ -1,0 +1,11 @@
+#app,body button,body button:disabled{--w:#7a4f2a}
+button{background:repeating-linear-gradient(0deg,#8a5a30 0 7px,#6f4626 7px 9px)!important;color:#ffe9a8!important;border:3px solid #35200f!important;box-shadow:inset 0 2px #c08a50,inset 0 -3px #4a2d15,0 2px 4px #0008!important;text-shadow:1px 1px #2a1808}
+button:disabled{filter:grayscale(.7) brightness(.7)}
+button[style*="47, 181, 47"]{background:#3f8a2c!important;box-shadow:inset 0 2px #8fd65a,inset 0 -3px #25561a!important}
+#tp button{border-radius:50%!important;background:radial-gradient(circle at 40% 32%,#a8743f,#6b4324 70%)!important}
+#joy{background:#2f5a2a66!important;border:3px solid #c9a05a!important}
+#kn{background:radial-gradient(circle at 40% 32%,#b5b0a2,#6a665c)!important;border:2px solid #35322b}
+.sl{background:#4a3520dd!important;border-color:#8a6636!important}
+.sl.m,.sl.sel,.sl.on{border-color:#ffd23a!important}
+.pn,.ip{background:#20361ff2!important;border-color:#8a6636!important;color:#ffe9a8}
+#dlg{background:#2b2012ee!important;border-color:#c9a05a!important}

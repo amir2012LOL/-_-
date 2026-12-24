@@ -1,0 +1,3 @@
+#fs,#hb{position:fixed!important;top:12%!important;bottom:auto!important;left:auto!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;transform:none!important;border-radius:10px!important;font-size:20px!important;line-height:36px!important;text-align:center;background:#5a3a1c!important;border:2px solid #d8a860!important;color:#fff!important;box-sizing:border-box}
+#hb{right:calc(9% + 8px)!important}
+#bSnow{top:calc(12% + 48px)!important;right:calc(8px + env(safe-area-inset-right,0px))!important}

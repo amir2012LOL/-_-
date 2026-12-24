@@ -1,0 +1,8 @@
+:root{--cs:1}
+#tp button{width:calc(clamp(42px,12.5vmin,62px)*var(--cs))!important;height:calc(clamp(42px,12.5vmin,62px)*var(--cs))!important;font-size:clamp(14px,4vmin,20px)!important;padding:0!important}
+#joy{width:calc(min(30vmin,150px)*var(--cs))!important}
+#fs{width:calc(38px*var(--cs));height:calc(38px*var(--cs));padding:0!important}
+body.ctl.inmenu #fs,body.ctl.inmenu #bi{display:block!important}
+body.ed #tp button,body.ed #joy,body.ed #fs{outline:2px dashed #ffd23a;touch-action:none;opacity:1!important}
+#edb{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:40;display:none;gap:8px;align-items:center;background:#000c;color:#ffe9a8;padding:6px 10px;border-radius:8px;font:13px sans-serif;white-space:nowrap}
+#edb button{font-size:13px;padding:4px 10px}

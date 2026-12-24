@@ -1,0 +1,27 @@
+/* ===== новое компактное меню в стиле юрского леса ===== */
+#menu.on{justify-content:center!important;align-items:flex-start!important;gap:1.2vh!important;padding:2vh 3.5vw!important;
+ background:linear-gradient(90deg,rgba(8,12,10,.82) 0,rgba(8,12,10,.5) 26%,rgba(8,12,10,0) 44%)!important}
+#menu #ttl{margin:0!important}
+#menu #ttl h1{font-size:min(11.5vh,7.5vw)!important;line-height:.95!important;letter-spacing:.02em;color:#ffcf5a!important;
+ text-shadow:0 .06em 0 #6a2e0c,0 0 .5em rgba(255,150,30,.55)!important;-webkit-text-stroke:0!important}
+#menu #ttl h2{font-size:min(4.4vh,2.8vw)!important;margin:.35em 0 0!important;color:#bfe8a8!important;font-style:italic;text-shadow:0 1px 3px #000}
+#menu #nav{width:min(34vw,300px)!important;grid-template-columns:1fr 1fr!important;gap:1.5vh 6px!important;margin-top:.6vh}
+#menu #nav button{position:relative;min-height:0!important;height:min(9.6vh,40px)!important;padding:0 .5em 0 .7em!important;
+ font-size:min(4.3vh,2.6vw)!important;font-weight:800;letter-spacing:.02em;text-align:left;white-space:nowrap;overflow:hidden;
+ color:#ffe3a3!important;text-shadow:0 1px 2px #000;
+ background:linear-gradient(180deg,rgba(70,44,22,.9),rgba(34,20,9,.92))!important;
+ border:0!important;border-left:4px solid #e0a02c!important;border-radius:5px 12px 12px 5px!important;
+ box-shadow:inset 0 1px 0 rgba(255,225,160,.25),inset 0 -2px 0 rgba(0,0,0,.35),0 2px 0 #140a03,0 0 12px rgba(255,150,30,.12)!important}
+#menu #nav button::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,200,90,.12));pointer-events:none}
+#menu #nav #bp{height:min(11.4vh,46px)!important;font-size:min(5vh,3vw)!important;color:#f4ffd8!important;
+ background:linear-gradient(180deg,#58a838,#2a6a1c)!important;border-left-color:#c8ff8a!important;
+ box-shadow:inset 0 1px 0 rgba(220,255,170,.4),inset 0 -2px 0 rgba(0,40,0,.4),0 2px 0 #0c2a06,0 0 14px rgba(120,230,60,.25)!important}
+#menu #nav #bc{background:linear-gradient(180deg,#9a6420,#5e3810)!important;border-left-color:#ffd76a!important}
+#menu #nav #bq{border-left-color:#c85a3a!important}
+#menu #nav button:active{translate:0 2px;filter:brightness(1.15)}
+#menu #nav button:disabled{opacity:.45;filter:grayscale(.5)}
+@media(orientation:portrait){
+ #menu.on{align-items:center!important;background:linear-gradient(180deg,rgba(8,12,10,.75),rgba(8,12,10,.2) 60%,rgba(8,12,10,.6))!important}
+ #menu #ttl{text-align:center!important}#menu #ttl h1{font-size:11vw!important}#menu #ttl h2{font-size:4vw!important}
+ #menu #nav{width:min(80vw,340px)!important}#menu #nav button{height:7vh!important;font-size:3.7vw!important;padding-left:.4em!important}
+ #menu #nav #bp{height:8.5vh!important;font-size:5vw!important}}

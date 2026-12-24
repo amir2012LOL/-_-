@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description"
+        content="Пиксельная 2D-игра «Потерянные носки»: путешествие во времени, крафт и динозавры.">
+    <title>Потерянные носки</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="css/base.css">
+</head>
+
+<body>
+    <div id="w"><canvas id="c" width="640" height="360"></canvas>
+        <div id="menu" class="ov on">
+            <div id="ttl">
+                <h1>ПОТЕРЯННЫЕ<br>НОСКИ</h1>
+                <h2>Путешествие во времени</h2>
+            </div><button class="g" id="bp" style="top:42%;height:11.4%;font-size:1.3em">Новая игра</button><button
+                id="bc" style="top:55.4%">Продолжить</button><button id="bs" style="top:65.4%">Настройки</button><button
+                id="ba" style="top:75.4%">Достижения</button><button id="bq" style="top:85.2%">Выход</button>
+        </div>
+        <div id="cs" class="ov"><img id="csimg" alt=""><small>Нажми, чтобы продолжить</small></div>
+        <div id="quest"></div>
+        <div id="hot"></div>
+        <div id="inv" class="ov"><b>Инвентарь (Tab)</b>
+            <div id="ig"></div>
+            <div id="tip">Нажми на ячейку, затем на другую — поменять местами</div><button id="bx">Закрыть</button>
+        </div>
+        <div id="pause" class="ov">
+            <div class="pn"><b>Пауза</b><button id="br">Продолжить</button><button id="bm">В главное меню</button></div>
+        </div>
+        <div id="set" class="ov">
+            <div class="pn"><b>Настройки</b><button id="o1"></button><button id="o2"></button><button id="o3">Удалить
+                    сохранение</button><button class="bk">Назад</button></div>
+        </div>
+        <div id="ach" class="ov">
+            <div class="pn"><b>Достижения</b>
+                <div id="al"></div><button class="bk">Назад</button>
+            </div>
+        </div>
+        <div id="lm" class="ov"></div>
+        <div id="end" class="ov"
+            style="background:#000e;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:.5em">
+            <h1 style="color:#ffb42a;margin:0">Конец</h1>
+            <div>Возможно, это был не просто сон…</div><button class="g" id="be">В главное меню</button>
+        </div>
+        <div id="dlg"></div>
+        <div id="toast"></div>
+        <div id="fade"></div>
+        <div id="tp">
+            <div id="joy">
+                <div id="kn"></div>
+            </div><button id="bj" style="right:3%;bottom:8%">⤒</button><button id="bE"
+                style="right:15%;bottom:4%">E</button><button id="bi"
+                style="right:3%;top:5%;width:2.6em;height:2.6em">🎒</button>
+        </div>
+    </div>
+    <script src="js/00-enter-video.js"></script>
+    <script src="js/01-keyboard-layout.js"></script>
+    <script src="js/02-icons.js"></script>
+    <script src="js/03-core.js"></script>
+    <script src="js/04-sprites.js"></script>
+    <script src="js/05-characters-names.js"></script>
+    <script src="js/06-world-art.js"></script>
+    <script src="js/07-armor-craft.js"></script>
+    <script src="js/08-sprint.js"></script>
+    <script src="js/09-player-sprite.js"></script>
+    <script src="js/10-cutscenes.js"></script>
+
+    <script src="js/11-menu-nav.js"></script>
+    <script src="js/12-hunger-chests.js"></script>
+    <script src="js/13-textures.js"></script>
+
+    <link rel="stylesheet" href="css/wood-theme.css">
+    <script src="js/14-doll-outline.js"></script>
+    <script src="js/15-sky-islands.js"></script>
+    <script src="js/16-new-images.js"></script>
+    <script src="js/17-hut.js"></script>
+    <script src="js/18-forest.js"></script>
+    <script src="js/19-realistic-world.js"></script>
+
+    <link rel="stylesheet" href="css/touch-size.css">
+    <script src="js/20-touch-layout.js"></script>
+
+    <link rel="stylesheet" href="css/touch-opacity.css">
+    <script src="js/21-world-layers.js"></script>
+    <script src="js/22-ground-cache.js"></script>
+    <script src="js/23-achievements.js"></script>
+
+    <link rel="stylesheet" href="css/menu-forest.css">
+    <script src="js/24-menu-labels.js"></script>
+    <script src="js/25-menu-background.js"></script>
+    <script src="js/26-chapter-fix.js"></script>
+    <script src="js/27-part2-story.js"></script>
+    <script src="js/28-part3-companions.js"></script>
+    <script src="js/29-part4-cave.js"></script>
+    <script src="js/30-part5-islands.js"></script>
+    <script src="js/31-castle.js"></script>
+    <link rel="stylesheet" href="css/help.css">
+    <div id="help">
+        <div class="box">
+            <h3>Инструкция</h3>
+            <div class="cols">
+                <div>
+                    <h4>Компьютер</h4>
+                    <p><kbd>A</kbd> <kbd>D</kbd> или <kbd>←</kbd> <kbd>→</kbd> — идти</p>
+                    <p><kbd>Пробел</kbd> <kbd>W</kbd> <kbd>↑</kbd> — прыжок</p>
+                    <p><kbd>Shift</kbd> — бег</p>
+                    <p><kbd>E</kbd> — поговорить, открыть, войти</p>
+                    <p><kbd>Enter</kbd> (на телефоне 👁) — посмотреть видео</p>
+                    <p><kbd>F</kbd> или левая кнопка мыши — удар, рубить, добывать</p>
+                    <p><kbd>G</kbd> — копать вниз, вместе с <kbd>A</kbd>/<kbd>D</kbd> — вбок (нужна железная кирка)</p>
+                    <p><kbd>1</kbd>–<kbd>9</kbd> — выбрать предмет</p>
+                    <p><kbd>Tab</kbd> — инвентарь</p>
+                    <p><kbd>Q</kbd> — посмотреть вверх</p>
+                    <p><kbd>Esc</kbd> — пауза</p>
+                </div>
+                <div>
+                    <h4>Телефон</h4>
+                    <p><b>Джойстик</b> — идти; вверх — прыжок</p>
+                    <p><kbd>⤒</kbd> — прыжок</p>
+                    <p><kbd>🏃</kbd> — включить или выключить бег</p>
+                    <p><kbd>E</kbd> — поговорить, открыть, войти</p>
+                    <p><kbd>⚔</kbd> — удар, рубить, добывать</p>
+                    <p><kbd>◀⛏</kbd> <kbd>⛏▼</kbd> <kbd>⛏▶</kbd> — копать в шахте влево, вниз, вправо</p>
+                    <p>Нажми на ячейку внизу — выбрать предмет</p>
+                    <p><kbd>🎒</kbd> — инвентарь</p>
+                    <p><kbd>👁</kbd> — посмотреть вверх</p>
+                    <p>Кнопки можно переставить в настройках</p>
+                </div>
+            </div><button id="helpX">Понятно</button>
+        </div>
+    </div>
+    <script src="js/32-help.js"></script>
+    <script src="js/33-easter-eggs.js"></script>
+    <script src="js/34-story-v9.js"></script>
+
+
+
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="js/35-mobile-controls.js"></script>
+    <link rel="stylesheet" href="css/quest.css">
+    <div id="rotHint"><b>⟳</b>
+        <div>Поверните телефон горизонтально —<br>так экран игры и кнопки будут крупнее</div><button>Играть так</button>
+    </div>
+    <script src="js/36-rotate-hint.js"></script>
+    <script src="js/37-side-quests.js"></script>
+    <script src="js/38-safeguards.js"></script>
+    <script src="js/39-improvements.js"></script>
+    <script src="js/40-easter-eggs-21-25.js"></script>
+    <script src="js/41-easter-eggs-26-30.js"></script>
+    <script src="js/42-easter-eggs-limit.js"></script>
+    <script src="js/43-winter-home.js"></script>
+    <script src="js/44-home-interiors.js"></script>
+    <script src="js/45-genie.js"></script>
+    <script src="js/46-admin-panel.js"></script>
+    <script src="js/47-game-modes.js"></script>
+    <script src="js/48-castle-portal.js"></script>
+    <script src="js/49-chapter1-hall.js"></script>
+
+    <link rel="stylesheet" href="css/inventory.css">
+    <script src="js/50-place-labels.js"></script>
+    <button id="bSnow"
+        style="position:fixed;right:10px;top:52%;z-index:8;display:none;padding:8px 12px;font:bold 14px sans-serif;background:#2c4a7a;color:#fff;border:2px solid #bfe0ff;border-radius:10px;touch-action:none"></button>
+    <script src="js/51-street.js"></script>
+
+    <link rel="stylesheet" href="css/top-buttons.css">
+    <script src="js/52-ambience.js"></script>
+    <button id="bRide"
+        style="position:fixed;right:8px;top:calc(12% + 48px);z-index:8;display:none;padding:8px 12px;font:bold 14px sans-serif;background:#5a3a1c;color:#fff;border:2px solid #d8a860;border-radius:10px;touch-action:none"></button>
+    <script src="js/53-saddle.js"></script>
+    <link rel="stylesheet" href="css/pc.css">
+    <div id="pc">
+        <div id="pcw">
+            <div id="pct"><span><button id="pch">⌂ Стол</button><b id="pcn"></b></span><button id="pcx">✕
+                    Выключить</button></div>
+            <div id="pcb"></div>
+        </div>
+    </div>
+    <script src="js/54-pc-minigames.js"></script>
+    <script src="js/55-story-ignat.js"></script>
+    <script src="js/56-story-lake.js"></script>
+</body>
+
+</html>

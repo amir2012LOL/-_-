@@ -1,0 +1,65 @@
+/* ===== menu3 v2: чистое меню в стиле игры, фон сцены виден ===== */
+:root{--pl:linear-gradient(#7d5230,#5f3b1f);--pl2:linear-gradient(#b8823f,#8c5d25);--pl3:linear-gradient(#8f4c34,#6c3626);--pg:linear-gradient(#4c9c36,#2f6e22)}
+/* лёгкая подложка только слева, остальное прозрачно */
+body #menu.on{background:linear-gradient(90deg,rgba(8,12,10,.55) 0,rgba(8,12,10,.2) 26%,rgba(8,12,10,0) 42%)!important}
+body #menu #ttl h1{-webkit-text-stroke:0!important;letter-spacing:.02em;font-size:min(10vh,6.6vw)!important;color:#ffcf5a!important;text-shadow:0 .05em 0 #8a4210,0 .1em 0 #4a2008,0 .16em .12em rgba(0,0,0,.5)!important}
+body #menu #ttl h2{display:inline-block;margin:.55em 0 0!important;padding:.15em .6em;background:rgba(20,32,20,.7);border:2px solid #8a6636;color:#cdeeb8!important;font-style:normal!important;font-weight:700;letter-spacing:.04em;font-size:min(3.4vh,2.1vw)!important;text-shadow:0 1px 0 #000}
+/* блок кнопок: полупрозрачный, ровная сетка */
+body #menu #nav{width:min(32vw,270px)!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:min(8vh,34px);gap:6px!important;margin-top:1vh!important;padding:6px!important;background:rgba(18,28,18,.5);border:2px solid #8a6636;border-radius:3px;box-shadow:0 0 0 2px #2a1808}
+body #menu #nav button{position:relative!important;grid-column:auto!important;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;height:100%!important;min-height:0!important;min-width:0;margin:0!important;padding:0 2px!important;text-align:center!important;font-size:min(3.5vh,2.1vw)!important;font-weight:700;letter-spacing:0;line-height:1;white-space:nowrap;overflow:visible;color:#fff0cc!important;text-shadow:0 1px 0 rgba(0,0,0,.75)!important;background:var(--pl)!important;border:2px solid #2a1808!important;border-radius:2px!important;box-shadow:inset 0 1px 0 #b98a55,0 2px 0 #140a03!important;translate:none}
+body #menu #nav button::before,body #menu #nav button::after{content:none!important}
+body #menu #nav #bp{grid-column:1/-1!important;grid-row:span 1;font-size:min(4.6vh,2.8vw)!important;color:#f4ffd8!important;background:var(--pg)!important;border-color:#1a3d12!important;text-shadow:0 1px 0 #14340c!important;box-shadow:inset 0 1px 0 #8fd65a,0 2px 0 #0c2208!important}
+body #menu #nav #bc{grid-column:1/-1!important;background:var(--pl2)!important;box-shadow:inset 0 1px 0 #e3b772,0 2px 0 #140a03!important}
+body #menu #nav #bq{background:var(--pl3)!important;box-shadow:inset 0 1px 0 #c27b5c,0 2px 0 #140a03!important}
+@media(hover:hover){body #menu #nav button:not(:disabled):hover{filter:brightness(1.12);border-color:#ffd23a!important}}
+body #menu #nav button:not(:disabled):active{translate:0 2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important}
+body #menu #nav button:focus-visible{outline:2px solid #ffd23a;outline-offset:1px}
+body #menu #nav button:disabled{opacity:.5!important;filter:grayscale(.6)!important;cursor:default}
+@media(orientation:portrait){
+ body #menu.on{background:linear-gradient(180deg,rgba(8,12,10,.45),rgba(8,12,10,0) 60%)!important}
+ body #menu #nav{width:min(80vw,340px)!important;grid-auto-rows:min(6.5vh,46px)}
+ body #menu #nav button{font-size:min(4.2vw,2.2vh)!important}
+ body #menu #nav #bp{font-size:min(5vw,2.6vh)!important}
+ body #menu #ttl h1{font-size:10.5vw!important}body #menu #ttl h2{font-size:min(3.6vw,2vh)!important}}
+/* пауза, настройки, достижения */
+#pause,#set,#ach{background:rgba(8,12,10,.55)}
+#pause .pn,#set .pn,#ach .pn{display:flex;flex-direction:column;gap:7px;width:min(86vw,380px);min-width:0;padding:12px;border:2px solid #8a6636!important;border-radius:3px;box-shadow:0 0 0 2px #2a1808}
+.pn>b{display:block;text-align:center;font:800 1.15em "Trebuchet MS",Verdana,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffcf5a;text-shadow:0 2px 0 #6a2e0c;padding-bottom:7px;border-bottom:2px solid #8a6636;margin-bottom:2px}
+#pause .pn button,#set .pn button,#ach .pn button{width:100%;box-sizing:border-box;padding:.55em .8em!important;font-size:.9em;font-weight:700;color:#fff0cc!important;text-shadow:0 1px 0 rgba(0,0,0,.75);background:var(--pl)!important;border:2px solid #2a1808!important;border-radius:2px!important;box-shadow:inset 0 1px 0 #b98a55,0 2px 0 #140a03!important}
+#pause .pn button:active,#set .pn button:active,#ach .pn button:active{translate:0 2px}
+@media(hover:hover){#pause .pn button:hover,#set .pn button:hover,#ach .pn button:hover{filter:brightness(1.12);border-color:#ffd23a!important}}
+#pause #br{background:var(--pg)!important;color:#f4ffd8!important;box-shadow:inset 0 1px 0 #8fd65a,0 2px 0 #0c2208!important}
+#set #o3{background:var(--pl3)!important}
+#al{display:flex;flex-direction:column;gap:5px;overflow:auto}
+#al>div{background:rgba(0,0,0,.28);border-left:3px solid #8a6636;padding:.35em .55em;font-size:.85em;line-height:1.3}
+#al b{color:#ffcf5a}
+.am{display:inline-block;width:.7em;height:.7em;vertical-align:-.05em;margin-right:.5em;background:#1a1208;border:2px solid #35200f}
+.am.on{background:#ffd23a;border-color:#8a6636}
+/* инструкция */
+#help .box{background:#20361f!important;border:2px solid #8a6636!important;border-radius:3px!important;box-shadow:0 0 0 2px #2a1808}
+#help h3{font:800 1.3em "Trebuchet MS",Verdana,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 0 #6a2e0c;padding-bottom:7px;border-bottom:2px solid #8a6636;margin:0 0 10px!important}
+#help h4{color:#bfe8a8;text-transform:uppercase;letter-spacing:.05em;font-size:.9em}
+#help button{padding:9px 34px!important;color:#f4ffd8!important;background:var(--pg)!important;border:2px solid #1a3d12!important;border-radius:2px!important;text-shadow:0 1px 0 #14340c;box-shadow:inset 0 1px 0 #8fd65a,0 2px 0 #0c2208!important}
+#help button:active{translate:0 2px}
+
+/* Ровные кнопки главного меню: сбрасываем старые left/width/height от абсолютной вёрстки */
+html body #menu.on #nav{box-sizing:border-box;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:clamp(34px,11vh,52px)!important;gap:8px!important;width:clamp(270px,34vw,400px)!important;max-width:92vw;padding:10px!important;margin-left:0;margin-right:0}
+html body #menu.on #nav button{box-sizing:border-box;position:relative!important;inset:auto!important;transform:none;display:flex!important;align-items:center;justify-content:center;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0 6px!important;text-align:center!important;line-height:1!important;white-space:nowrap;overflow:hidden!important;font-size:clamp(13px,min(4vh,1.5vw),19px)!important}
+html body #menu.on #nav button:active:not(:disabled){transform:translateY(2px)}
+html body #menu.on #nav #bp,html body #menu.on #nav #bc{grid-column:1/-1!important}
+html body #menu.on #nav #bp{font-size:clamp(15px,min(5vh,1.9vw),23px)!important}
+@media (orientation:portrait){
+html body #menu.on #nav{width:min(92vw,400px)!important;grid-auto-rows:clamp(46px,7vh,60px)!important;margin-left:auto;margin-right:auto}
+html body #menu.on #nav button{font-size:clamp(14px,4.2vw,19px)!important}
+html body #menu.on #nav #bp{font-size:clamp(17px,5.2vw,23px)!important}
+}
+html body #menu.on #nav button#bp,html body #menu.on #nav button#bc{height:100%!important;min-height:0!important}
+/* «Понятно» всегда видна, даже когда инструкция прокручивается */
+html body #help .box button#helpX{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 6px #221409}
+
+#tp button{opacity:.45!important;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#tp button:active,#tp button.on{opacity:.85!important}
+#tp #bj,#tp #bA{width:calc(clamp(48px,15vmin,72px)*var(--cs))!important;height:calc(clamp(48px,15vmin,72px)*var(--cs))!important}
+#joy{opacity:.55!important;touch-action:none}
+#tp button.off{display:none!important}
+body.ed #tp button{display:block!important;opacity:1!important}
